@@ -15,29 +15,29 @@ const ME = {
 
   headline: "Building reliable cloud infrastructure and automated pipelines.",
 
-  summary: "Fresher focused on AWS, CI/CD, containers and infrastructure as code, preparing to step into a cloud or DevOps engineer role.",
+  summary: "Working with AWS, Linux, Terraform, CI/CD and monitoring to automate infrastructure and improve system reliability.",
 
   location: "Pune, Maharashtra, India",
 
   open: "Open to AWS / DevOps roles",
 
-  email: "you@example.com",
+  email: "nikhilyede44@gmail.com",
 
-  github: "https://github.com/your-username",
+  github: "https://github.com/nikhilyede",
 
-  linkedin: "https://linkedin.com/in/your-username",
+  linkedin: "https://www.linkedin.com/in/nikhil-yede",
 
   resume: "#",
 
-  path: "STUDENT → CLOUD & DEVOPS ENGINEER",
+  path: "CLOUD & DEVOPS ENGINEER",
 
-  about: "I am a fresher who enjoys turning manual work into repeatable automation. Through hands-on projects I have deployed apps on EC2, ECS and S3, written infrastructure as code with Terraform, built CI/CD pipelines and set up monitoring and alerts. I am looking for a team where I can learn from experienced engineers and contribute from day one.",
+  about: "I’m an aspiring Cloud & DevOps Engineer with hands-on experience in AWS, Linux, and cloud infrastructure. I have worked with Terraform for infrastructure automation, built CI/CD pipelines, and implemented monitoring and alerting solutions. I enjoy automating workflows, managing cloud environments, and building reliable systems.",
 
   stats: [
-    ["EDUCATION", "B.E./B.Tech"],
+    ["EDUCATION", "B.Tech (CE)"],
     ["CLOUD", "AWS"],
-    ["PROJECTS", "6+"],
-    ["CERT", "AWS CCP (in progress)"]
+    ["PROJECTS", "2+"],
+    ["FOCUS", "CLOUD & DEVOPS"]
   ]
 };
 
@@ -55,7 +55,7 @@ const SKILLS = [
       ["S3", 1],
       ["IAM", 1],
       ["VPC", 1],
-      ["ECS / Fargate", 1],
+      ["ECS", 1],
       ["Lambda", 1],
       ["CloudWatch", 1],
       ["Route 53", 1],
@@ -102,73 +102,29 @@ const SKILLS = [
 const PROJECTS = [
 
   [
-    "STATIC SITE ON S3 + CLOUDFRONT",
+    "AWS HIGHLY AVAILABLE 3-TIER WEB APPLICATION",
 
-    "Hosted a static website on S3 behind CloudFront with HTTPS and a custom domain, deployed automatically on every push.",
+    "Built a highly available AWS application using Terraform, with a VPC network, Application Load Balancer, EC2 Auto Scaling, and an RDS database.",
 
-    ["AWS", "S3", "CloudFront", "GitHub Actions"],
+    ["AWS", "Terraform", "VPC", "EC2", "ALB", "Auto Scaling", "RDS"],
 
-    "#",
-    "#"
+    "https://github.com/nikhilyede/highly-available-3-tier-webapp",
+    ""
   ],
 
   [
-    "CONTAINERISED APP ON ECS FARGATE",
+    "SYSGUARD",
 
-    "Dockerised a web app, pushed images to ECR and ran it on Fargate behind an Application Load Balancer.",
+    "A Bash-based Linux operations toolkit for system monitoring, service recovery, scheduled backups, log management, health reports, and an interactive dashboard.",
 
-    ["Docker", "ECR", "ECS", "ALB"],
+    ["Linux", "Bash", "Cron", "Systemd", "Logrotate", "Monitoring"],
 
-    "#",
-    "#"
-  ],
-
-  [
-    "3-TIER VPC WITH TERRAFORM",
-
-    "Built a VPC with public and private subnets, NAT, security groups and EC2 instances using reusable Terraform modules.",
-
-    ["Terraform", "VPC", "EC2", "IAM"],
-
-    "#",
-    "#"
-  ],
-
-  [
-    "JENKINS CI/CD TO EC2",
-
-    "A Jenkins pipeline that builds, tests and deploys a Node.js app to EC2 after each commit.",
-
-    ["Jenkins", "Git", "Bash", "EC2"],
-
-    "#",
-    "#"
-  ],
-
-  [
-    "KUBERNETES ON EKS",
-
-    "Deployed a multi-pod app on EKS with a Service, Ingress and rolling updates.",
-
-    ["EKS", "kubectl", "Helm", "Docker"],
-
-    "#",
-    "#"
-  ],
-
-  [
-    "MONITORING AND ALERTING STACK",
-
-    "Collected metrics and logs with CloudWatch and Grafana, with SNS alerts for high CPU and failed health checks.",
-
-    ["CloudWatch", "Grafana", "SNS", "Prometheus"],
-
-    "#",
-    "#"
+    "https://github.com/nikhilyede/sysguard",
+    "",
+    "Linux Monitoring & Operations Toolkit"
   ]
 
 ];
-
 
 /* =========================================
    EDUCATION
@@ -177,23 +133,16 @@ const PROJECTS = [
 const EDU = [
 
   [
-    "2025 — PRESENT",
-    "Your current course or certification",
-    "Your institution, city",
+    "CURRENT",
+    "Professional Certification in AWS Cloud & DevOps",
+    "Ethan's Tech, Pune",
     1
   ],
 
   [
-    "IN PROGRESS",
-    "AWS Certified Cloud Practitioner",
-    "Foundational AWS certification",
-    1
-  ],
-
-  [
-    "COMPLETED 2026",
-    "B.E./B.Tech in your branch",
-    "Your college, your university",
+    "COMPLETED 2025",
+    "B.Tech in Computer Engineering",
+    "G.H. Raisoni College of Engineering and Management, Pune",
     0
   ]
 
@@ -222,7 +171,6 @@ document.title = ME.name + " | AWS & DevOps";
 
 $("logo").textContent = ME.initials;
 
-$("bootlogo").textContent = ME.initials;
 
 $("name").textContent = ME.name;
 
@@ -284,6 +232,8 @@ $("projGrid").innerHTML = PROJECTS.map((p, i) => `
 
     <h3>${p[0]}</h3>
 
+    ${p[5] ? `<div class="subtitle">${p[5]}</div>` : ""}
+
     <p>${p[1]}</p>
 
     <ul>
@@ -294,9 +244,11 @@ $("projGrid").innerHTML = PROJECTS.map((p, i) => `
 
     <div class="row">
 
-      <a href="${p[4]}" target="_blank" rel="noopener">
-        VIEW PROJECT
-      </a>
+      ${p[4] ? `
+        <a href="${p[4]}" target="_blank" rel="noopener">
+          VIEW PROJECT
+        </a>
+      ` : ""}
 
       <a href="${p[3]}" target="_blank" rel="noopener">
         GITHUB
@@ -373,59 +325,6 @@ $("flinks").innerHTML = `
 
 $("copy").textContent =
   "© " + new Date().getFullYear() + " " + ME.name;
-
-
-/* =========================================
-   BOOT ANIMATION
-========================================= */
-
-(async function boot() {
-
-  const el = $("boot");
-
-  if (reduce) {
-    el.classList.add("off");
-    return;
-  }
-
-  const lines = [
-
-    "INITIALIZING CLOUD ENVIRONMENT...",
-
-    "LOADING PIPELINES...",
-
-    "CONNECTING TO ap-south-1...",
-
-    "ALL SYSTEMS ONLINE"
-
-  ];
-
-  for (let i = 0; i < lines.length; i++) {
-
-    const p = Math.round(
-      (i + 1) / lines.length * 100
-    );
-
-    $("bootlog").textContent =
-      lines.slice(0, i + 1).join("\n");
-
-    $("bootlog").style.whiteSpace = "pre";
-
-    $("bootbar").style.width = p + "%";
-
-    $("bootpct").textContent = p + "%";
-
-    await sleep(380);
-
-  }
-
-  el.classList.add("off");
-
-})();
-
-setTimeout(() => {
-  $("boot").classList.add("off");
-}, 3000);
 
 
 /* =========================================
@@ -780,23 +679,21 @@ $("form").addEventListener("submit", e => {
 
   e.preventDefault();
 
-  const body =
-    $("fm").value +
-    "\n\nFrom: " +
-    $("fn").value +
-    " (" +
-    $("fe").value +
-    ")";
+  const name = $("fn").value.trim();
+  const email = $("fe").value.trim();
+  const message = $("fm").value.trim();
+
+  if (!name || !email || !message) {
+    alert("Please complete all fields before sending your message.");
+    return;
+  }
+
+  const body = message + "\n\nFrom: " + name + " (" + email + ")";
 
   location.href =
-    "mailto:" +
-    ME.email +
-    "?subject=" +
-    encodeURIComponent(
-      "Portfolio message from " + $("fn").value
-    ) +
-    "&body=" +
-    encodeURIComponent(body);
+    "mailto:" + ME.email +
+    "?subject=" + encodeURIComponent("Portfolio message from " + name) +
+    "&body=" + encodeURIComponent(body);
 
 });
 

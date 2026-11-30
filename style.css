@@ -108,56 +108,6 @@ section {
   font-family: var(--mono);
 }
 
-/* Boot animation */
-
-#boot {
-  position: fixed;
-  inset: 0;
-  background: var(--bg);
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  transition: opacity .5s;
-}
-
-#boot.off {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.boot-in {
-  width: min(420px, 86vw);
-  font: 400 13px var(--mono);
-  color: var(--cyan);
-}
-
-.boot-in .big {
-  font: 900 44px var(--disp);
-  color: var(--text);
-  margin-bottom: 18px;
-  letter-spacing: .1em;
-}
-
-.bar {
-  height: 3px;
-  background: var(--line);
-  margin: 14px 0 8px;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--cyan);
-  box-shadow: 0 0 12px var(--cyan);
-  transition: width .25s;
-}
-
-#bootlog {
-  min-height: 60px;
-  color: var(--muted);
-}
-
 /* Navigation */
 
 nav {
@@ -686,6 +636,13 @@ nav .wrap {
   line-height: 1.3;
 }
 
+.proj .subtitle {
+  font: 400 12px var(--mono);
+  letter-spacing: .04em;
+  color: var(--cyan);
+  margin: -4px 0 12px;
+}
+
 .proj p {
   margin: 0 0 14px;
   color: var(--muted);
@@ -942,4 +899,13 @@ footer .links a:hover {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* Contact form helper text */
+.form-note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: .7;
 }
