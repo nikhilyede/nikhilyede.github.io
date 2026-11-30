@@ -117,7 +117,7 @@ const PROJECTS = [
 
     "A Bash-based Linux operations toolkit for system monitoring, service recovery, scheduled backups, log management, health reports, and an interactive dashboard.",
 
-    ["Linux", "Bash", "Cron", "Systemd", "Logrotate", "Monitoring"],
+    ["Linux", "Bash", "Python", "Flask", "Cron", "Systemd", "Logrotate", "Monitoring"],
 
     "https://github.com/nikhilyede/sysguard",
     "",
