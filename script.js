@@ -49,17 +49,18 @@ const ME = {
 const SKILLS = [
 
   [
-    "CLOUD (AWS)",
+    "CLOUD & AWS",
     [
       ["EC2", 1],
       ["S3", 1],
       ["IAM", 1],
       ["VPC", 1],
-      ["ECS", 1],
-      ["Lambda", 1],
-      ["CloudWatch", 1],
-      ["Route 53", 1],
-      ["CloudFront", 1]
+      ["EKS", 1],
+      ["ECR", 1],
+      ["RDS", 1],
+      ["ALB", 1],
+      ["Auto Scaling", 1],
+      ["CloudWatch", 1]
     ]
   ],
 
@@ -68,26 +69,40 @@ const SKILLS = [
     [
       ["Docker"],
       ["Kubernetes"],
+      ["Helm"],
       ["Terraform"],
-      ["Ansible"],
-      ["GitHub Actions"],
       ["Jenkins"],
-      ["Prometheus"],
-      ["Grafana"]
+      ["CI/CD"],
+      ["Trivy"],
+      ["GitHub Actions"],
+      ["Ansible"]
     ]
   ],
 
   [
-    "FOUNDATIONS",
+    "MONITORING & OBSERVABILITY",
+    [
+      ["Prometheus"],
+      ["Grafana"],
+      ["CloudWatch"],
+      ["Health Checks"],
+      ["System Monitoring"]
+    ]
+  ],
+
+  [
+    "DEVELOPMENT & FOUNDATIONS",
     [
       ["Linux"],
       ["Bash"],
       ["Python"],
+      ["Flask"],
+      ["PostgreSQL"],
+      ["SQLAlchemy"],
       ["Git"],
       ["GitHub"],
       ["Networking"],
-      ["YAML"],
-      ["VS Code"]
+      ["YAML"]
     ]
   ]
 
@@ -394,43 +409,59 @@ $("copy").textContent =
 ========================================= */
 
 const STAGES = [
-
-  "SOURCE",
-  "BUILD",
-  "TEST",
-  "DEPLOY",
-  "VERIFY"
-
+  "CHECKOUT",
+  "AWS & EKS",
+  "DOCKER BUILD",
+  "AUTOMATED TESTS",
+  "TRIVY FS SCAN",
+  "TRIVY IMAGE SCAN",
+  "PUSH TO ECR",
+  "K8S SECRETS",
+  "EKS DEPLOY",
+  "HEALTH VERIFY"
 ];
 
-
 const MSG = [
-
   [
-    "git pull origin main",
-    "Checked out commit a3f9c21"
+    "git checkout main",
+    "Source code checked out successfully"
   ],
-
   [
-    "docker build -t app:latest .",
-    "Image built and pushed to ECR"
+    "aws eks update-kubeconfig --region us-east-1 --name mediflow-eks",
+    "AWS credentials and EKS context configured"
   ],
-
   [
-    "pytest --quiet",
-    "24 passed, 0 failed"
+    "docker build -t mediflow:$BUILD_NUMBER .",
+    "Container image built successfully"
   ],
-
   [
-    "terraform apply -auto-approve",
-    "ECS service updated, 2/2 tasks running"
+    "pytest -q",
+    "47 tests passed"
   ],
-
   [
-    "curl -f /health",
-    "200 OK from load balancer"
+    "trivy fs --exit-code 1 .",
+    "Filesystem security scan completed"
+  ],
+  [
+    "trivy image mediflow:$BUILD_NUMBER",
+    "Container image vulnerability scan completed"
+  ],
+  [
+    "docker push $ECR_REPOSITORY:$BUILD_NUMBER",
+    "Image pushed to Amazon ECR"
+  ],
+  [
+    "kubectl create secret generic mediflow-secrets",
+    "Kubernetes application secrets provisioned"
+  ],
+  [
+    "helm upgrade --install mediflow ./helm/mediflow",
+    "Application deployment completed on Amazon EKS"
+  ],
+  [
+    "curl -f https://mediflow.example/ready",
+    "Application health verification successful"
   ]
-
 ];
 
 
@@ -444,49 +475,37 @@ $("stg").innerHTML = STAGES.map(s => `
 /* Dashboard tiles */
 
 const tiles = {
-
   sys: [
-    "SYSTEM STATUS",
-    "HEALTHY",
+    "SIMULATION STATUS",
+    "READY",
     ""
   ],
-
   build: [
-    "LAST BUILD",
+    "LAST PIPELINE",
     "IDLE",
     "warn"
   ],
-
   region: [
-    "REGION",
-    "ap-south-1",
+    "AWS REGION",
+    "us-east-1",
     ""
   ],
-
   alarms: [
-    "ALARMS",
+    "PIPELINE ALERTS",
     "0 ACTIVE",
     ""
   ]
-
 };
 
 
 function drawTiles() {
-
   $("tiles").innerHTML =
     Object.values(tiles).map(t => `
-
       <div class="tile">
-
         <small>${t[0]}</small>
-
         <b class="${t[2]}">${t[1]}</b>
-
       </div>
-
     `).join("");
-
 }
 
 drawTiles();
@@ -496,29 +515,18 @@ drawTiles();
 
 const logEl = $("log");
 
-
 function log(text, cls) {
-
   const s = document.createElement("span");
-
-  if (cls) {
-    s.className = cls;
-  }
-
+  if (cls) s.className = cls;
   s.textContent = text + "\n";
-
   logEl.appendChild(s);
-
   logEl.scrollTop = logEl.scrollHeight;
-
 }
 
-
 log(
-  "Console ready. Run the pipeline to start.",
+  "Simulation ready. Run the MediFlow Jenkins pipeline.",
   "c"
 );
-
 
 let busy = false;
 
@@ -526,13 +534,10 @@ let busy = false;
 /* Pipeline execution */
 
 async function runPipe(failAt) {
-
   if (busy) return;
 
   busy = true;
-
   $("run").disabled = true;
-
   $("fail").disabled = true;
 
   const els = [...$("stg").children];
@@ -541,89 +546,47 @@ async function runPipe(failAt) {
     e.className = "st";
   });
 
-
-  tiles.build = [
-    "LAST BUILD",
-    "RUNNING",
-    "warn"
-  ];
-
-  tiles.sys = [
-    "SYSTEM STATUS",
-    "DEPLOYING",
-    "warn"
-  ];
+  tiles.build = ["LAST PIPELINE", "RUNNING", "warn"];
+  tiles.sys = ["SIMULATION STATUS", "IN PROGRESS", "warn"];
+  tiles.alarms = ["PIPELINE ALERTS", "0 ACTIVE", ""];
 
   drawTiles();
 
-
   log(
-    "\n▶ Pipeline #" +
-    Math.floor(100 + Math.random() * 900) +
-    " started",
+    "\n▶ MediFlow CI/CD simulation started",
     "c"
   );
 
-
   for (let i = 0; i < STAGES.length; i++) {
-
     els[i].className = "st run";
-
     log("$ " + MSG[i][0]);
 
     await sleep(reduce ? 50 : 750);
 
-
-    // Simulate pipeline failure
-
     if (i === failAt) {
-
       els[i].className = "st fail";
 
       log(
-        "✗ " + STAGES[i] +
-        " failed: 2 tests failed",
+        "✗ " + STAGES[i] + " failed: simulated security check failure",
         "bad"
       );
 
       log(
-        "Rolled back. Production unchanged.",
+        "Pipeline halted. No deployment performed.",
         "w"
       );
 
-
-      tiles.build = [
-        "LAST BUILD",
-        "FAILED",
-        "bad"
-      ];
-
-      tiles.sys = [
-        "SYSTEM STATUS",
-        "HEALTHY",
-        ""
-      ];
-
-      tiles.alarms = [
-        "ALARMS",
-        "1 ACTIVE",
-        "bad"
-      ];
+      tiles.build = ["LAST PIPELINE", "FAILED", "bad"];
+      tiles.sys = ["SIMULATION STATUS", "STOPPED", "warn"];
+      tiles.alarms = ["PIPELINE ALERTS", "1 ACTIVE", "bad"];
 
       drawTiles();
 
       busy = false;
-
       $("run").disabled = false;
-
       $("fail").disabled = false;
-
       return;
-
     }
-
-
-    // Successful stage
 
     els[i].className = "st ok";
 
@@ -631,43 +594,27 @@ async function runPipe(failAt) {
       "✓ " + MSG[i][1],
       "ok"
     );
-
   }
 
-
-  // Successful deployment
-
   log(
-    "Deployment complete.",
+    "✓ All 10 simulated pipeline stages completed.",
     "ok"
   );
 
-  tiles.build = [
-    "LAST BUILD",
-    "PASSED",
-    ""
-  ];
+  log(
+    "Simulation complete. No live AWS resources were changed.",
+    "c"
+  );
 
-  tiles.sys = [
-    "SYSTEM STATUS",
-    "HEALTHY",
-    ""
-  ];
-
-  tiles.alarms = [
-    "ALARMS",
-    "0 ACTIVE",
-    ""
-  ];
+  tiles.build = ["LAST PIPELINE", "PASSED", ""];
+  tiles.sys = ["SIMULATION STATUS", "COMPLETE", ""];
+  tiles.alarms = ["PIPELINE ALERTS", "0 ACTIVE", ""];
 
   drawTiles();
 
   busy = false;
-
   $("run").disabled = false;
-
   $("fail").disabled = false;
-
 }
 
 
@@ -678,7 +625,7 @@ $("run").onclick = () => {
 };
 
 $("fail").onclick = () => {
-  runPipe(2);
+  runPipe(4);
 };
 
 
