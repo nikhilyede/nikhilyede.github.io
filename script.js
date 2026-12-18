@@ -36,7 +36,7 @@ const ME = {
   stats: [
     ["EDUCATION", "B.Tech (CE)"],
     ["CLOUD", "AWS"],
-    ["PROJECTS", "2+"],
+    ["PROJECTS", "3+"],
     ["FOCUS", "CLOUD & DEVOPS"]
   ]
 };
@@ -100,6 +100,18 @@ const SKILLS = [
 ========================================= */
 
 const PROJECTS = [
+
+  [
+    "MEDIFLOW — HOSPITAL MANAGEMENT & BILLING PLATFORM",
+
+    "Designed and developed a secure, role-based hospital management platform with patient records, doctor management, appointment scheduling, invoicing, payments, and a GST-enabled service catalogue. Implemented automated CI/CD, containerization, infrastructure as code, Kubernetes deployment, security scanning, and observability.",
+
+    ["Flask", "PostgreSQL", "Docker", "AWS EKS", "Terraform", "Jenkins", "Helm", "Trivy", "Prometheus", "Grafana"],
+
+    "https://github.com/nikhilyede/mediflow-hospital-management",
+    "",
+    "End-to-End AWS EKS Deployment | Jenkins CI/CD | Infrastructure Automation"
+  ],
 
   [
     "AWS HIGHLY AVAILABLE 3-TIER WEB APPLICATION",
